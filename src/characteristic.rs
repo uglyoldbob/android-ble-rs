@@ -180,7 +180,8 @@ impl Characteristic {
     pub fn max_write_len(&self) -> Result<usize> {
         let conn = GattTree::check_connection(&self.dev_id)?;
         let mtu = conn.mtu_changed_received.last_value().unwrap_or(23);
-        Ok(mtu - 5)
+        // ATT writes reserve 3 bytes for the opcode and attribute handle.
+        Ok(mtu - 3)
     }
 
     /// This method is kept for compatibility with `bluest`.
